@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misr Petroleum - Aswan Depot Safety Sweep</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="depot-header">
+      <h1>مصر للبترول — مستودع أسوان</h1>
+      <p>فحص وتأمين ساحة التخزين (تجنب البراميل المضغوطة 🛢️)</p>
+    </header>
+
+    <section class="controls">
+      <div class="stat">🛢️ المتبقي: <span id="mines-count">10</span></div>
+      <button id="reset-btn" type="button">🔄 فحص جديد</button>
+      <div class="stat">⏱️ الوقت: <span id="timer">0</span> ث</div>
+    </section>
+
+    <div class="difficulty">
+      <button class="diff-btn active" data-rows="9" data-cols="9" data-mines="10">سهل (9×9)</button>
+      <button class="diff-btn" data-rows="12" data-cols="12" data-mines="22">متوسط (12×12)</button>
+      <button class="diff-btn" data-rows="15" data-cols="15" data-mines="40">صعب (15×15)</button>
+    </div>
+
+    <div id="status-msg" class="status-msg">اضغط على أي مربع لبدء الفحص، وكليك يمين لوضع علم تحذير 🚩</div>
+
+    <main id="board" class="board"></main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
