@@ -3,120 +3,328 @@
   margin: 0;
   padding: 0;
   font-family: system-ui, -apple-system, sans-serif;
+  user-select: none;
 }
 
 body {
-  background: #0f172a;
+  background: #0b1320;
   color: #f8fafc;
   display: flex;
   justify-content: center;
-  padding: 20px;
+  padding: 14px;
   min-height: 100vh;
 }
 
-.container {
+.app {
   width: 100%;
-  max-width: 560px;
-  background: #1e293b;
+  max-width: 440px;
+}
+
+.top-bar {
+  background: #132238;
   border: 2px solid #f59e0b;
-  border-radius: 14px;
-  padding: 20px;
+  border-radius: 12px;
+  padding: 12px;
   text-align: center;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-}
-
-.depot-header h1 {
-  color: #fbbf24;
-  font-size: 1.5rem;
-  margin-bottom: 6px;
-}
-
-.depot-header p {
-  color: #cbd5e1;
-  font-size: 0.9rem;
-  margin-bottom: 16px;
-}
-
-.controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #0f172a;
-  padding: 10px 14px;
-  border-radius: 10px;
   margin-bottom: 12px;
-  font-weight: bold;
 }
 
-#reset-btn {
-  background: #f59e0b;
-  color: #0f172a;
-  border: none;
-  padding: 8px 14px;
+.top-bar h1 {
+  color: #fbbf24;
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+.badge {
+  display: inline-block;
+  background: #1e293b;
+  color: #fde68a;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.panel {
+  background: #132238;
+  border: 1px solid #2b3f5e;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.hidden {
+  display: none;
+}
+
+h2 {
+  font-size: 1.05rem;
+  color: #fbbf24;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.sub {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.fuel-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.fuel-btn {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  padding: 9px 6px;
   border-radius: 8px;
   font-weight: bold;
   cursor: pointer;
 }
 
-.difficulty {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
+.fuel-btn.active {
+  background: #f59e0b;
+  color: #0b1320;
+  border-color: #fde68a;
+}
+
+.compartments {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
   margin-bottom: 12px;
 }
 
-.diff-btn {
-  background: #334155;
-  color: #f8fafc;
-  border: 1px solid #475569;
-  padding: 6px 12px;
+.comp-card {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+
+.comp-card h3 {
+  font-size: 0.9rem;
+  color: #38bdf8;
+  margin-bottom: 6px;
+}
+
+.comp-info {
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.bar-wrap {
+  width: 100%;
+  height: 12px;
+  background: #1e293b;
   border-radius: 6px;
-  cursor: pointer;
+  overflow: hidden;
+  margin: 8px 0;
 }
 
-.diff-btn.active {
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: #22c55e;
+  transition: width 0.08s linear;
+}
+
+.action-btn {
+  width: 100%;
   background: #0284c7;
-  border-color: #38bdf8;
-}
-
-.status-msg {
-  font-size: 0.85rem;
-  color: #fde68a;
-  margin-bottom: 14px;
-}
-
-.board {
-  display: grid;
-  gap: 4px;
-  justify-content: center;
-  margin: 0 auto;
-  user-select: none;
-}
-
-.cell {
-  width: 32px;
-  height: 32px;
-  background: #334155;
-  border-radius: 5px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  color: #fff;
+  border: none;
+  padding: 8px;
+  border-radius: 7px;
   font-weight: bold;
   cursor: pointer;
-  transition: background 0.15s;
+  margin-bottom: 6px;
 }
 
-.cell:hover {
-  background: #475569;
+.small-btn {
+  width: 100%;
+  background: #334155;
+  color: #e2e8f0;
+  border: none;
+  padding: 5px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
 }
 
-.cell.revealed {
-  background: #e2e8f0;
-  color: #0f172a;
-  cursor: default;
+.total-summary {
+  background: #0f172a;
+  padding: 9px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  color: #fde68a;
 }
 
-.cell.mine {
+.start-btn {
+  width: 100%;
+  background: #16a34a;
+  color: #fff;
+  border: none;
+  padding: 11px;
+  border-radius: 9px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  background: #0f172a;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  margin-bottom: 6px;
+}
+
+.cargo-tags {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+}
+
+#road-canvas {
+  display: block;
+  margin: 0 auto 10px;
+  background: #1e293b;
+  border: 2px solid #475569;
+  border-radius: 10px;
+  max-width: 100%;
+}
+
+.station-box {
+  background: #0f172a;
+  border: 1px solid #f59e0b;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.station-box h3 {
+  font-size: 0.92rem;
+  color: #fbbf24;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.station-sub {
+  font-size: 0.78rem;
+  color: #e2e8f0;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.station-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.warn-btn {
+  background: #f59e0b;
+  color: #0b1320;
+  border: none;
+  padding: 8px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hose-btn {
+  background: #0284c7;
+  color: #fff;
+  border: none;
+  padding: 8px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hose-btn:disabled {
+  background: #334155;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.hose-btn.done {
+  background: #16a34a;
+  color: #fff;
+}
+
+.drive-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.steer-row, .pedal-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  background: #334155;
+  color: #fff;
+  border: 1px solid #64748b;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.gas-btn {
+  background: #16a34a;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.brake-btn {
   background: #dc2626;
   color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.secondary-btn {
+  width: 100%;
+  background: #334155;
+  color: #f8fafc;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.msg {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: #fde68a;
+  min-height: 20px;
 }
