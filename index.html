@@ -3,31 +3,96 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Misr Petroleum - Aswan Depot Safety Sweep</title>
+  <title>مصر للبترول - مستودع أسوان ومحطة البنزين</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
-    <header class="depot-header">
+  <div class="app">
+    <header class="top-bar">
       <h1>مصر للبترول — مستودع أسوان</h1>
-      <p>فحص وتأمين ساحة التخزين (تجنب البراميل المضغوطة 🛢️)</p>
+      <span class="badge">صهريج 27 طن (عينان × 13,500)</span>
     </header>
 
-    <section class="controls">
-      <div class="stat">🛢️ المتبقي: <span id="mines-count">10</span></div>
-      <button id="reset-btn" type="button">🔄 فحص جديد</button>
-      <div class="stat">⏱️ الوقت: <span id="timer">0</span> ث</div>
+    <!-- شاشة المستودع والتعبئة -->
+    <section id="depot-screen" class="panel">
+      <h2>⛽ محطة تعبئة الشاحنة داخل المستودع</h2>
+      <p class="sub">اختر نوع الوقود وعبي العينين (حد أقصى 13,500 لكل عين)</p>
+
+      <div class="fuel-selector">
+        <button class="fuel-btn active" data-fuel="سولار">🛢️ سولار</button>
+        <button class="fuel-btn" data-fuel="بنزين 92">⛽ بنزين 92</button>
+        <button class="fuel-btn" data-fuel="بنزين">🔥 بنزين</button>
+      </div>
+
+      <div class="compartments">
+        <div class="comp-card">
+          <h3>العين الأولى (13,500)</h3>
+          <div class="comp-info">النوع: <strong id="c1-type">سولار</strong></div>
+          <div class="comp-info">الكمية: <strong id="c1-amount">0</strong> / 13500</div>
+          <div class="bar-wrap"><div id="c1-bar" class="bar-fill"></div></div>
+          <button id="fill-c1-btn" class="action-btn">➕ تعبئة العين 1</button>
+          <button id="clear-c1-btn" class="small-btn">تفريغ</button>
+        </div>
+
+        <div class="comp-card">
+          <h3>العين الثانية (13,500)</h3>
+          <div class="comp-info">النوع: <strong id="c2-type">سولار</strong></div>
+          <div class="comp-info">الكمية: <strong id="c2-amount">0</strong> / 13500</div>
+          <div class="bar-wrap"><div id="c2-bar" class="bar-fill"></div></div>
+          <button id="fill-c2-btn" class="action-btn">➕ تعبئة العين 2</button>
+          <button id="clear-c2-btn" class="small-btn">تفريغ</button>
+        </div>
+      </div>
+
+      <div class="total-summary">
+        إجمالي الحمولة الحالية: <strong id="total-load">0</strong> / 27000
+      </div>
+
+      <button id="start-drive-btn" class="start-btn">🚚 خروج من المستودع والتوجه للمحطة</button>
+      <div id="depot-msg" class="msg"></div>
     </section>
 
-    <div class="difficulty">
-      <button class="diff-btn active" data-rows="9" data-cols="9" data-mines="10">سهل (9×9)</button>
-      <button class="diff-btn" data-rows="12" data-cols="12" data-mines="22">متوسط (12×12)</button>
-      <button class="diff-btn" data-rows="15" data-cols="15" data-mines="40">صعب (15×15)</button>
-    </div>
+    <!-- شاشة الطريق ومحطة البنزين -->
+    <section id="drive-screen" class="panel hidden">
+      <div class="hud">
+        <div>السرعة: <strong id="speed-val">0</strong> كم/س</div>
+        <div>للمحطة: <strong id="rem-dist-val">250</strong> م</div>
+        <div>الإجمالي: <strong id="hud-load">0</strong></div>
+      </div>
 
-    <div id="status-msg" class="status-msg">اضغط على أي مربع لبدء الفحص، وكليك يمين لوضع علم تحذير 🚩</div>
+      <div class="cargo-tags">
+        <span id="hud-c1">عين 1: 0</span>
+        <span id="hud-c2">عين 2: 0</span>
+      </div>
 
-    <main id="board" class="board"></main>
+      <canvas id="road-canvas" width="340" height="420"></canvas>
+
+      <!-- لوحة تفريغ المحطة (تظهر عند الوصول والركن وإطفاء البنزين) -->
+      <div id="station-panel" class="station-box hidden">
+        <h3>🏢 محطة البنزين — منطقة التفريغ</h3>
+        <p id="station-status" class="station-sub">اركن في المكان المحدد وأوقف السيارة لإطفاء البنزين.</p>
+
+        <div class="station-actions">
+          <button id="engine-off-btn" class="warn-btn">🔌 إطفاء البنزين (المحرك)</button>
+          <button id="hose1-btn" class="hose-btn" disabled>🚿 تنزيل خرطوم العين 1 وتفريغها</button>
+          <button id="hose2-btn" class="hose-btn" disabled>🚿 تنزيل خرطوم العين 2 وتفريغها</button>
+        </div>
+      </div>
+
+      <div class="drive-controls">
+        <div class="steer-row">
+          <button id="left-btn" class="ctrl-btn">⬅️ يسار</button>
+          <button id="right-btn" class="ctrl-btn">يمين ➡️</button>
+        </div>
+        <div class="pedal-row">
+          <button id="gas-btn" class="gas-btn">⛽ بنزين</button>
+          <button id="brake-btn" class="brake-btn">🛑 فرامل</button>
+        </div>
+      </div>
+
+      <button id="back-depot-btn" class="secondary-btn">🏭 العودة للمستودع</button>
+      <div id="drive-msg" class="msg"></div>
+    </section>
   </div>
 
   <script src="game.js"></script>
