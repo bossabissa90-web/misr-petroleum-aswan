@@ -5,9 +5,10 @@ const ASSETS = [
   "./style.css",
   "./game.js",
   "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png"
+  "./1797260513577.jpg",
+  "./1797260625037.jpg"
 ];
+
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
